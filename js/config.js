@@ -63,6 +63,14 @@ const CONFIG = {
     NAV_RIGHT: 'nav-right'
   },
 
+  // Bouncing words animation (about page)
+  BOUNCE: {
+    // Max speed per axis in pixels per frame
+    MAX_SPEED: 1,
+    // Attempts to find a non-overlapping start position per word
+    PLACEMENT_ATTEMPTS: 50
+  },
+
   // Footer "Last updated" configuration
   FOOTER: {
     // document.lastModified falls back to the current time when the server sends
@@ -76,7 +84,8 @@ const CONFIG = {
     CLICK: 'click',
     KEYDOWN: 'keydown',
     LOAD: 'load',
-    CHANGE: 'change'
+    CHANGE: 'change',
+    RESIZE: 'resize'
   },
 
   // Keyboard keys

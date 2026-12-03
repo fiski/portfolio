@@ -814,6 +814,20 @@ h3 {
 .work-list-item:active,
 .list-item--interactive:active { background-color: rgba(0, 0, 0, 0.08); border-radius: 0.5rem; }
 
+/* Stretch the row's URL link over the whole row so the entire area is clickable.
+   The arrow button sits above the overlay to keep its own hover state. */
+.list-item--interactive .left-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+}
+
+.list-item--interactive .arrowBtn {
+  position: relative;
+  z-index: 1;
+}
+
 .work-list-item:hover::after,
 .work-list-item:active::after,
 .list-item--interactive:hover::after,

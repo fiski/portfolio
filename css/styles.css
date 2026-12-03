@@ -815,6 +815,7 @@ h3 {
 
 /* Stretch the row's URL link over the whole row so the entire area is clickable.
    The arrow button sits above the overlay to keep its own hover state. */
+.work-list-item .left-title a::after,
 .list-item--interactive .left-title a::after {
   content: '';
   position: absolute;
@@ -822,6 +823,7 @@ h3 {
   border-radius: 0.5rem;
 }
 
+.work-list-item .arrowBtn,
 .list-item--interactive .arrowBtn {
   position: relative;
   z-index: 1;

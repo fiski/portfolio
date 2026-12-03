@@ -75,7 +75,8 @@ const CONFIG = {
     DOM_CONTENT_LOADED: 'DOMContentLoaded',
     CLICK: 'click',
     KEYDOWN: 'keydown',
-    LOAD: 'load'
+    LOAD: 'load',
+    CHANGE: 'change'
   },
 
   // Keyboard keys
@@ -120,6 +121,33 @@ const CONFIG = {
     SWEDISH: 'sv-SE',
     ENGLISH: 'en-US',
     TIMEZONE_STOCKHOLM: 'Europe/Stockholm'
+  },
+
+  // Light/dark theme configuration
+  THEME: {
+    STORAGE_KEY: 'theme',
+    ATTRIBUTE: 'data-theme',
+    LIGHT: 'light',
+    DARK: 'dark',
+    MEDIA_QUERY: '(prefers-color-scheme: dark)',
+    SELECTORS: {
+      TOGGLE: '.theme-toggle'
+    },
+    CLASSES: {
+      TOGGLE: 'theme-toggle',
+      TOGGLE_DESKTOP: 'theme-toggle--desktop',
+      TOGGLE_MOBILE: 'theme-toggle--mobile',
+      ICON_SUN: 'theme-toggle__icon--sun',
+      ICON_MOON: 'theme-toggle__icon--moon'
+    },
+    ICONS: {
+      SUN: 'sun',
+      MOON: 'moon'
+    },
+    LABELS: {
+      TO_DARK: 'Switch to dark mode',
+      TO_LIGHT: 'Switch to light mode'
+    }
   },
 
   // Work preview hover configuration

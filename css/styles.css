@@ -1,5 +1,5 @@
 h3 {
-    color: hsl(0, 0%, 46%);
+    color: var(--color-text-tertiary);
     font-family: "Nokora", sans-serif;
     font-optical-sizing: auto;
     font-weight: 400;
@@ -223,7 +223,7 @@ h3 {
   font-size: var(--title---large);
   position: absolute;
   padding: 5px;
-  background-color: rgba(34, 126, 192, 0.1);
+  background-color: var(--color-word-background);
   border-radius: 5px;
   user-select: none;
   white-space: nowrap;
@@ -262,8 +262,7 @@ h3 {
 
 
 .content-block {
-    background-color: rgb(210, 210, 210);
-    background-color: white;
+    background-color: var(--color-surface);
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
@@ -809,10 +808,10 @@ h3 {
 }
 
 .work-list-item:hover,
-.list-item--interactive:hover  { background-color: rgba(0, 0, 0, 0.04); border-radius: 0.5rem; }
+.list-item--interactive:hover  { background-color: var(--color-overlay-hover); border-radius: 0.5rem; }
 
 .work-list-item:active,
-.list-item--interactive:active { background-color: rgba(0, 0, 0, 0.08); border-radius: 0.5rem; }
+.list-item--interactive:active { background-color: var(--color-overlay-active); border-radius: 0.5rem; }
 
 /* Stretch the row's URL link over the whole row so the entire area is clickable.
    The arrow button sits above the overlay to keep its own hover state. */
@@ -866,8 +865,8 @@ h3 {
     display: flex;
     align-items: center;
     border-radius: 0.75rem;
-    border: 1px solid var(--neutral-grey, #C2C2C2);
-    background-color: white;
+    border: 1px solid var(--color-neutral-grey);
+    background-color: var(--color-surface);
     color: var(--color-text-primary);
     text-decoration: none;
     cursor: pointer;
@@ -1442,7 +1441,7 @@ a:hover {
     left: 12px;
     right: 12px;
     z-index: 1000;
-    background: rgba(255, 255, 255, 0.82);
+    background: var(--color-surface-glass);
     backdrop-filter: blur(20px) saturate(180%);
     border-radius: 12px;
     box-shadow: 0 4px 28px rgba(0, 0, 0, 0.13);
@@ -1513,7 +1512,7 @@ a:hover {
 }
 
 .bottom-nav-item.active {
-    color: #1451ED;
+    color: var(--color-accent);
     font-weight: 500;
     background: rgba(20, 81, 237, 0.10);
     border-radius: 8px;
@@ -1524,7 +1523,7 @@ a:hover {
     bottom: calc(100% + 8px);
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(255, 255, 255, 0.9);
+    background: var(--color-surface-glass-strong);
     backdrop-filter: blur(20px) saturate(180%);
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
@@ -1550,9 +1549,9 @@ a:hover {
     font-family: 'Prompt', sans-serif;
     font-size: 13px;
     font-weight: 400;
-    color: #1a1a1a;
+    color: var(--color-text-primary);
     text-decoration: none;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--color-divider-subtle);
     transition: background 0.1s ease;
 }
 

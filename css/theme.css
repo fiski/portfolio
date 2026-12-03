@@ -1,0 +1,205 @@
+/* ==========================================================================
+   Theme tokens — light (default) and dark
+   The active theme is set as data-theme on <html> by js/theme.js, which
+   runs in <head> before first paint (stored choice, else system preference).
+   ========================================================================== */
+
+:root {
+    color-scheme: light;
+
+    /* Surfaces */
+    --color-neutral-background: hsla(0, 0%, 98%, 1);
+    --color-surface: hsla(0, 0%, 100%, 1);
+    --color-surface-muted: hsla(0, 0%, 96%, 1);
+    --color-surface-glass: rgba(255, 255, 255, 0.82);
+    --color-surface-glass-strong: rgba(255, 255, 255, 0.9);
+
+    /* Lines */
+    --color-ui-border: hsla(0, 0%, 88%, 1);
+    --color-neutral-grey: hsla(0, 0%, 76%, 1);
+    --color-border-subtle: rgba(0, 0, 0, 0.08);
+    --color-divider-subtle: rgba(0, 0, 0, 0.04);
+
+    /* Text */
+    --color-text-primary: hsla(0, 0%, 9%, 1);
+    --color-text-grey: hsla(0, 0%, 41%, 1);
+    --color-text-tertiary: hsla(0, 0%, 46%, 1);
+
+    /* Interaction overlays */
+    --color-overlay-hover: rgba(0, 0, 0, 0.04);
+    --color-overlay-active: rgba(0, 0, 0, 0.08);
+
+    /* Accent */
+    --color-accent: #1451ED;
+    --color-word-background: rgba(34, 126, 192, 0.1);
+
+    /* Filter applied to monochrome black artwork (logo, doodle icons) */
+    --filter-monochrome-art: none;
+    /* Filter applied to coloured client logos */
+    --filter-client-logo: none;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-neutral-background: hsla(0, 0%, 7%, 1);
+    --color-surface: hsla(0, 0%, 11%, 1);
+    --color-surface-muted: hsla(0, 0%, 13%, 1);
+    --color-surface-glass: rgba(30, 30, 30, 0.82);
+    --color-surface-glass-strong: rgba(30, 30, 30, 0.92);
+
+    --color-ui-border: hsla(0, 0%, 21%, 1);
+    --color-neutral-grey: hsla(0, 0%, 30%, 1);
+    --color-border-subtle: rgba(255, 255, 255, 0.1);
+    --color-divider-subtle: rgba(255, 255, 255, 0.06);
+
+    --color-text-primary: hsla(0, 0%, 92%, 1);
+    --color-text-grey: hsla(0, 0%, 66%, 1);
+    --color-text-tertiary: hsla(0, 0%, 60%, 1);
+
+    --color-overlay-hover: rgba(255, 255, 255, 0.06);
+    --color-overlay-active: rgba(255, 255, 255, 0.1);
+
+    --color-accent: hsla(223, 100%, 72%, 1);
+    --color-word-background: rgba(90, 160, 230, 0.18);
+
+    --filter-monochrome-art: invert(1);
+    /* grayscale + invert turns dark marks light; lighten blending (below)
+       drops the black that opaque white logo backgrounds invert into */
+    --filter-client-logo: grayscale(1) invert(1);
+}
+
+/* Blend on the track, not the images: the animated track is its own
+   stacking context, so image-level blending would only see transparency */
+:root[data-theme="dark"] .client-logo-track {
+    mix-blend-mode: lighten;
+}
+
+/* Smooth the switch when the toggle is used */
+body {
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ==========================================================================
+   Artwork adjustments
+   ========================================================================== */
+
+.logo,
+.avatar,
+.bottom-nav-custom-icon {
+    filter: var(--filter-monochrome-art);
+}
+
+.client-logo-track img {
+    filter: var(--filter-client-logo);
+    opacity: 0.85;
+}
+
+:root:not([data-theme="dark"]) .client-logo-track img {
+    opacity: 1;
+}
+
+/* The motto sketch is black-on-transparent; in dark mode move it to a
+   pseudo-element so it can be inverted without inverting the card itself */
+:root[data-theme="dark"] .motto {
+    background-image: none;
+    position: relative;
+    isolation: isolate;
+}
+
+:root[data-theme="dark"] .motto::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("../assets/images/motto-ver1.png");
+    background-position: center;
+    background-size: 95%;
+    background-repeat: no-repeat;
+    filter: invert(1);
+    opacity: 0.85;
+}
+
+/* ==========================================================================
+   Theme toggle button
+   ========================================================================== */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle:hover {
+    background-color: rgba(20, 81, 237, 0.06);
+    transform: translateY(-1px);
+}
+
+.theme-toggle:active {
+    transform: translateY(0);
+    background-color: rgba(20, 81, 237, 0.12);
+}
+
+.theme-toggle:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(20, 81, 237, 0.3);
+}
+
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Show the icon for the theme you would switch TO */
+.theme-toggle__icon--sun {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__icon--sun {
+    display: inline-flex;
+}
+
+:root[data-theme="dark"] .theme-toggle__icon--moon {
+    display: none;
+}
+
+/* Desktop: toggle lives in nav-right. Mobile: nav-right is hidden, so a
+   second toggle sits in the top-right corner of the nav. */
+.theme-toggle--mobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    /* nav-right is hidden here, so lay out logo and toggle in one row */
+    /* nav.nav outranks the later .nav rules in main.css */
+    nav.nav {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    nav.nav .nav-left {
+        width: auto;
+        min-width: 0;
+        justify-content: flex-start;
+    }
+
+    .nav .logo {
+        max-width: 100%;
+    }
+
+    .theme-toggle--mobile {
+        display: inline-flex;
+        flex-shrink: 0;
+    }
+}

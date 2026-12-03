@@ -31,7 +31,9 @@ function createNavigation(currentPage) {
                     <a href="${CONFIG.ASSETS.CV_SWEDISH}" class="${CONFIG.CLASSES.DROPDOWN_ITEM}" target="_blank">Swedish<span class="${CONFIG.CLASSES.DROPDOWN_ITEM_SUBTEXT}">${CONFIG.TEXT.CV_OUT_OF_DATE}</span></a>
                 </div>
             </div>
+            ${Theme.createToggleMarkup(CONFIG.THEME.CLASSES.TOGGLE_DESKTOP)}
         </div>
+        ${Theme.createToggleMarkup(CONFIG.THEME.CLASSES.TOGGLE_MOBILE)}
     `;
     return nav;
 }
@@ -185,6 +187,9 @@ function initNavigation(currentPage) {
     
     // Initialize dropdown functionality
     initDropdown();
+
+    // Wire light/dark theme toggles
+    Theme.initToggles();
     
     // Inject bottom tab bar (mobile only, experimental)
     initBottomNav(currentPage);

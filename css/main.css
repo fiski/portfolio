@@ -3,10 +3,11 @@
 @import url('styles.css');
 @import url('typography.css');
 @import url('button.css');
+@import url('theme.css');
 
 body {
     font-family: "Nokora", sans-serif;
-    background-color: var(--background-color);
+    background-color: var(--color-neutral-background);
     color: var(--color-text-primary);
 }
 
@@ -531,7 +532,7 @@ body:not(.index-bg) .featured-project-link:hover img {
 
 .quote-card {
     flex: 1;
-    background: #F4F4F4;
+    background: var(--color-surface-muted);
     border: 1px solid var(--color-ui-border);
     border-radius: 8px;
     padding: 32px;
@@ -779,8 +780,8 @@ body:not(.index-bg) .featured-project-link:hover img {
     position: absolute;
     top: calc(100% + 0.5rem);
     right: 0;
-    background: white;
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
     border-radius: 12px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
     min-width: 140px;
@@ -807,7 +808,7 @@ body:not(.index-bg) .featured-project-link:hover img {
     font-weight: 400;
     font-size: 16px;
     transition: background-color 0.2s ease;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    border-bottom: 1px solid var(--color-divider-subtle);
 }
 
 .dropdown-item-subtext {

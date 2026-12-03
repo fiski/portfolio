@@ -13,13 +13,8 @@
 }
 
 :root {
-    /* Color styles */
+    /* Color styles (theme-dependent colors live in theme.css) */
     --color-blue: hsla(223, 86%, 50%, 1);
-    --color-ui-border: hsla(0, 0%, 88%, 1);
-    --color-neutral-grey: hsla(0, 0%, 76%, 1);
-    --color-neutral-background: hsla(0, 0%, 98%, 1);
-    --color-text-primary: hsla(0, 0%, 9%, 1);
-    --color-text-grey: hsla(0, 0%, 41%, 1);
 
     /* Typography Scale */
     /* Base size: 16px (1rem) */

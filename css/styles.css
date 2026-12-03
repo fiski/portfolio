@@ -240,7 +240,7 @@ h3 {
     "auctionet auctionet-img auctionet-img"
     "tradera-vinted tradera-vinted-img tradera-vinted-img"
     "brandsfrom brandsfrom-img brandsfrom-img"
-    ". . .";
+    "scribodie scribodie-img scribodie-img";
 }
 
 .auctionet { grid-area: auctionet; }
@@ -254,6 +254,10 @@ h3 {
 .brandsfrom { grid-area: brandsfrom; }
 
 .brandsfrom-img { grid-area: brandsfrom-img; }
+
+.scribodie { grid-area: scribodie; }
+
+.scribodie-img { grid-area: scribodie-img; }
 
 
 
@@ -993,7 +997,9 @@ h3 {
       'tradera-vinted'
       'tradera-vinted-img'
       'brandsfrom'
-      'brandsfrom-img';
+      'brandsfrom-img'
+      'scribodie'
+      'scribodie-img';
     gap: 2rem;
   }
 

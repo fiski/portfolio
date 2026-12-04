@@ -33,8 +33,8 @@ A personal portfolio showcasing UX/UI design work, professional experience, and 
 ### Directory Structure
 ```
 portfolio/
-├── index.html              # Homepage with , experience, work sections
-├── .html              #  page
+├── index.html              # Homepage with about, experience, work sections
+├── about.html              # About page
 ├── work.html               # Work/projects overview
 ├── coop.html               # Coop Insights project details
 ├── volvo.html              # Volvo project details
@@ -54,7 +54,6 @@ portfolio/
 │   ├── config.js          # Centralized configuration
 │   ├── nav.js             # Navigation component logic
 │   ├── footer.js          # Footer & "Last updated" date
-│   ├── index.js           # Homepage script (legacy bounce copy, no-op without .bounce)
 │   ├── bounce-words.js    # Word bouncing animation logic (about page)
 │   ├── carousel.js        # Homepage carousel
 │   └── work-preview.js    # Work list hover preview
@@ -344,7 +343,7 @@ All magic strings, constants, and configuration values are centralized in `js/co
 
 ## Project Context for AI
 
-###  the Owner
+### About the Owner
 
 **Name:** Maximilian Relam Wide
 **Role:** UX/UI Designer
@@ -379,8 +378,8 @@ All magic strings, constants, and configuration values are centralized in `js/co
 - Fresh deployments to GitHub Pages
 
 **Main pages:**
-- **Home** (`index.html`) - , experience, work showcase
-- **** (`.html`) - Personal background
+- **Home** (`index.html`) - About, experience, work showcase
+- **About** (`about.html`) - Personal background
 - **Work** (`work.html`) - Project portfolio
 - **Projects:** Coop (`coop.html`), Volvo (`volvo.html`), Telia (`telia.html`)
 - **Extensions** (`extensions.html`) - Development projects

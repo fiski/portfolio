@@ -56,3 +56,6 @@ build/
 .env
 .env.local
 .env.*.local
+
+# OS Files - WSL/Windows download markers
+*:Zone.Identifier

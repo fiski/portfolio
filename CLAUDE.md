@@ -17,7 +17,7 @@ A personal portfolio showcasing UX/UI design work, professional experience, and 
 - **CSS3** - Vanilla CSS with custom properties, no preprocessors
 - **JavaScript** - Vanilla ES6+, no frameworks
 - **Icons** - Feather Icons (v4.29.2)
-- **Fonts** - Google Fonts (Nokora family)
+- **Fonts** - Self-hosted WOFF2 in `assets/fonts/`: Nokora (Latin subset from Google Fonts, one file for all weights) and Orator; `@font-face` rules at the top of `typography.css`. No requests to Google Fonts
 - **Hosting** - GitHub Pages
 - **Analytics** - Microsoft Clarity
 
@@ -69,6 +69,7 @@ portfolio/
 │   └── footer.html        # Reusable footer component
 │
 ├── assets/
+│   ├── fonts/             # Self-hosted WOFF2 fonts (Nokora, Orator)
 │   ├── images/            # Project images, logos, client logos, SVGs
 │   └── icons/             # Icon assets
 │
@@ -503,12 +504,12 @@ A new stylesheet needs a `<link>` on every page, including `404.html` and `proje
 - **Repository:** https://github.com/fiski/portfolio
 - **Live site:** https://relam.se
 - **Feather Icons:** https://feathericons.com/
-- **Google Fonts:** https://fonts.google.com/
+- **Google Fonts (source of Nokora):** https://fonts.google.com/specimen/Nokora
 
 ## Version History
 
 - **2026-01-13:** CLAUDE.md created with comprehensive documentation
-- **2026-12-25:** Added theme.js/theme.css and copy-email.js, pinned Feather Icons, updated URLs and experience; converted images to WebP with width/height attributes; added back-link.js; added meta descriptions and Open Graph link previews; added 404.html, robots.txt and sitemap.xml; one <h1> and <main> per page, skip link, aria-expanded on Resume menus, stylesheets linked directly
+- **2026-12-25:** Added theme.js/theme.css and copy-email.js, pinned Feather Icons, updated URLs and experience; converted images to WebP with width/height attributes; added back-link.js; added meta descriptions and Open Graph link previews; added 404.html, robots.txt and sitemap.xml; one <h1> and <main> per page, skip link, aria-expanded on Resume menus, stylesheets linked directly; self-hosted fonts
 - **Recent updates:** Navigation animations, page title updates, force deploy tests
 
 ---

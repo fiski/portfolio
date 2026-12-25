@@ -1600,7 +1600,7 @@ a:hover {
     gap: 0.25rem 0.75rem;
 }
 
-.copy-email h3 {
+.copy-email__address {
     overflow-wrap: anywhere;
 }
 

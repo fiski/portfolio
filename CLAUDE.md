@@ -43,19 +43,22 @@ portfolio/
 ├── resume.html             # Resume page
 ├── project-template.html   # Template for new project pages
 │
-├── css/                    # 2,781 lines total
+├── css/
 │   ├── main.css           # Main stylesheet (aggregator with @imports)
 │   ├── styles.css         # Core styles & layout
 │   ├── typography.css     # Font styles & text hierarchy
 │   ├── button.css         # Button components
+│   ├── theme.css          # Light/dark colour tokens & theme toggle
 │   └── reset.css          # CSS reset
 │
 ├── js/
 │   ├── config.js          # Centralized configuration
+│   ├── theme.js           # Light/dark theme (loaded in <head> to avoid a flash)
 │   ├── nav.js             # Navigation component logic
 │   ├── footer.js          # Footer & "Last updated" date
 │   ├── bounce-words.js    # Word bouncing animation logic (about page)
 │   ├── carousel.js        # Homepage carousel
+│   ├── copy-email.js      # Homepage "Copy email" button
 │   └── work-preview.js    # Work list hover preview
 │
 ├── components/
@@ -108,10 +111,11 @@ All magic strings, constants, and configuration values are centralized in `js/co
 
 **main.css** acts as an aggregator using `@import`:
 ```css
-@import 'reset.css';
-@import 'typography.css';
-@import 'button.css';
-@import 'styles.css';
+@import url('reset.css');
+@import url('styles.css');
+@import url('typography.css');
+@import url('button.css');
+@import url('theme.css');
 ```
 
 **Modular organization:**
@@ -119,6 +123,7 @@ All magic strings, constants, and configuration values are centralized in `js/co
 - `typography.css` - Font scales, text styles, headings
 - `button.css` - Button variants and states
 - `styles.css` - Main styling, grids, components, layouts
+- `theme.css` - Colour custom properties for light and dark themes, theme toggle
 - `main.css` - Page-specific styles, sections, animations
 
 ## Coding Conventions & Standards
@@ -198,7 +203,9 @@ All magic strings, constants, and configuration values are centralized in `js/co
 - **No build process:** Edit HTML, CSS, and JS files directly
 - **Live preview:** Use browser dev tools and live reload extensions
 - **Testing viewports:** Test at mobile (320px-767px), tablet (768px-1023px), and desktop (1024px+)
-- **Icons:** Use Feather Icons library loaded from CDN
+- **Icons:** Feather Icons is loaded once per page, at the end of `<body>`, from unpkg pinned to a version
+  (`https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js`, also in `CONFIG.CDN`).
+  Don't load it from `node_modules/`: that folder isn't deployed.
   ```javascript
   feather.replace(); // Call after adding new icons to DOM
   ```
@@ -208,7 +215,7 @@ All magic strings, constants, and configuration values are centralized in `js/co
 - **Platform:** GitHub Pages
 - **Branch:** `main` branch
 - **Process:** Push to `main` triggers automatic deployment
-- **URL:** https://fiski.github.io/portfolio/ (or custom domain if configured)
+- **URL:** https://relam.se (custom domain via `CNAME`)
 - **No build step:** Files are served as-is from the repository
 
 ### Testing
@@ -356,7 +363,8 @@ All magic strings, constants, and configuration values are centralized in `js/co
 - Prototyping and user testing
 
 **Experience:**
-- **Koalitionen** (2021-2025) - Current/recent position
+- **Ambition** (current) - Product & UX/UI Designer
+- **Koalitionen** (2021-2025)
 - **Volvo** (2023-2025) - Design work
 - **Telia** (2022-2023) - Design work
 - **Coop** (2021-2022) - Coop Insights project
@@ -482,16 +490,17 @@ All magic strings, constants, and configuration values are centralized in `js/co
 ## Resources
 
 - **Repository:** https://github.com/fiski/portfolio
-- **Live site:** https://fiski.github.io/portfolio/ (or custom domain)
+- **Live site:** https://relam.se
 - **Feather Icons:** https://feathericons.com/
 - **Google Fonts:** https://fonts.google.com/
 
 ## Version History
 
 - **2026-01-13:** CLAUDE.md created with comprehensive documentation
+- **2026-12-25:** Added theme.js/theme.css and copy-email.js, pinned Feather Icons, updated URLs and experience
 - **Recent updates:** Navigation animations, page title updates, force deploy tests
 
 ---
 
-**Last updated:** 2026-01-13
+**Last updated:** 2026-12-25
 **For questions or clarifications, consult the project owner.**

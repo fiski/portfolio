@@ -74,7 +74,6 @@ function createBottomNav(currentPage) {
     const isResumeActive = currentPage === CONFIG.PAGES.RESUME;
     const wrapper = document.createElement('div');
     wrapper.className = 'bottom-nav-resume-wrapper';
-    wrapper.style.cssText = 'position:relative;display:flex;flex-direction:column;align-items:center;';
 
     const sheet = document.createElement('div');
     sheet.className = 'bottom-nav-resume-sheet';
@@ -140,7 +139,6 @@ function initNavigation(currentPage) {
         CONFIG.BACKGROUND_CLASSES.INDEX,
         CONFIG.BACKGROUND_CLASSES.WORK,
         CONFIG.BACKGROUND_CLASSES.ABOUT,
-        CONFIG.BACKGROUND_CLASSES.CONTACT,
         CONFIG.BACKGROUND_CLASSES.EXTENSIONS
     );
 
@@ -158,9 +156,6 @@ function initNavigation(currentPage) {
         case CONFIG.PAGES.EXTENSIONS:
             body.classList.add(CONFIG.BACKGROUND_CLASSES.EXTENSIONS);
             break;
-        case CONFIG.PAGES.CONTACT:
-            body.classList.add(CONFIG.BACKGROUND_CLASSES.CONTACT);
-            break;
     }
 
     // Update navigation items
@@ -176,8 +171,6 @@ function initNavigation(currentPage) {
             } else if (href === CONFIG.ROUTES.EXTENSIONS && currentPage === CONFIG.PAGES.EXTENSIONS) {
                 item.classList.add(CONFIG.CLASSES.ACTIVE);
             } else if (href === CONFIG.ROUTES.ABOUT && currentPage === CONFIG.PAGES.ABOUT) {
-                item.classList.add(CONFIG.CLASSES.ACTIVE);
-            } else if (href === CONFIG.ROUTES.CONTACT && currentPage === CONFIG.PAGES.CONTACT) {
                 item.classList.add(CONFIG.CLASSES.ACTIVE);
             } else {
                 item.classList.remove(CONFIG.CLASSES.ACTIVE);

@@ -12,24 +12,21 @@ const CONFIG = {
     WORK: 'work',
     ABOUT: 'about',
     EXTENSIONS: 'extensions',
-    RESUME: 'resume',
-    CONTACT: 'contact'
+    RESUME: 'resume'
   },
 
   ROUTES: {
     INDEX: 'index.html',
     WORK: 'work.html',
     ABOUT: 'about.html',
-    EXTENSIONS: 'extensions.html',
-    CONTACT: 'contact.html'
+    EXTENSIONS: 'extensions.html'
   },
 
   BACKGROUND_CLASSES: {
     INDEX: 'index-bg',
     WORK: 'work-bg',
     ABOUT: 'about-bg',
-    EXTENSIONS: 'extensions-bg',
-    CONTACT: 'contact-bg'
+    EXTENSIONS: 'extensions-bg'
   },
 
   // DOM selectors
@@ -122,7 +119,7 @@ const CONFIG = {
 
   // CDN URLs
   CDN: {
-    FEATHER_ICONS: 'https://unpkg.com/feather-icons/dist/feather.min.js'
+    FEATHER_ICONS: 'https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js'
   },
 
   // Locale settings
@@ -156,6 +153,26 @@ const CONFIG = {
     LABELS: {
       TO_DARK: 'Switch to dark mode',
       TO_LIGHT: 'Switch to light mode'
+    }
+  },
+
+  // "Copy email" button (homepage contact card)
+  COPY_EMAIL: {
+    SELECTOR: '.js-copy-email',
+    // Wrapper holding the button, the address and the status element
+    CONTAINER_SELECTOR: '.contact-info',
+    // Element whose text is the address to copy
+    VALUE_SELECTOR: '.js-copy-email-value',
+    LABEL_SELECTOR: '.copy-email__label',
+    STATUS_SELECTOR: '.js-copy-email-status',
+    COPIED_CLASS: 'is-copied',
+    // How long the "Copied" confirmation stays visible (ms)
+    RESET_DELAY: 2000,
+    TEXT: {
+      DEFAULT: 'Copy email',
+      COPIED: 'Copied',
+      FAILED: "Couldn't copy, address selected",
+      ANNOUNCE_COPIED: 'Email address copied to clipboard'
     }
   },
 

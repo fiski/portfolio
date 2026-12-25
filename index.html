@@ -15,7 +15,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nokora:wght@100;300;400;700;900&display=swap" rel="stylesheet">
-    <script src="node_modules/feather-icons/dist/feather.js"></script>
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -27,11 +26,6 @@
 
     
     <title>Maximilian Relam Wide Portfolio</title>
-    <style>
-        body {
-            background-color: var(--color-neutral-background);
-        }
-    </style>
 </head>
 
 <body class="index-bg">
@@ -288,8 +282,16 @@
                         Contact
                     </div>
                     <div class="contact-info">
-                        <p>Lets connect!</p>
-                        <h3>maximilian.relam@gmail.com</h3>
+                        <p>Let's connect!</p>
+                        <div class="copy-email">
+                            <h3 class="js-copy-email-value">maximilian.relam@gmail.com</h3>
+                            <button type="button" class="copy-email__button js-copy-email">
+                                <span class="copy-email__icon copy-email__icon--copy" aria-hidden="true"><i class="feather-16" data-feather="copy"></i></span>
+                                <span class="copy-email__icon copy-email__icon--check" aria-hidden="true"><i class="feather-16" data-feather="check"></i></span>
+                                <span class="copy-email__label">Copy email</span>
+                            </button>
+                        </div>
+                        <span class="visually-hidden js-copy-email-status" role="status"></span>
                     </div>
                         <div class="links">
                             <a href="assets/images/maximilian-relam-wide-CV-english.pdf" target="_blank">
@@ -300,17 +302,15 @@
                     </div>
                 </div>
 
-
-            </div>
-
         </div>
     </div>
 
-    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js"></script>
     <script src="js/footer.js"></script>
     <script src="js/nav.js"></script>
     <script src="js/carousel.js"></script>
     <script src="js/work-preview.js"></script>
+    <script src="js/copy-email.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             initNavigation('index');

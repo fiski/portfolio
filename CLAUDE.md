@@ -409,6 +409,7 @@ All magic strings, constants, and configuration values are centralized in `js/co
 
 1. **Duplicate `project-template.html`** or use an existing project page as reference
 2. **Update content:** title, description, images, sections
+   - In `<head>`: the `<title>` ("Project - Maximilian Relam Wide"), meta description (about 150 characters), canonical and `og:url` (absolute `https://relam.se/...` URLs), and `og:image`: a 1200×630 JPEG in `assets/images/og/` (JPEG because LinkedIn doesn't reliably show WebP previews)
 3. **Add to navigation** if needed (update `nav.js` and `CONFIG.pages`)
 4. **Add to work gallery:** Update `work.html` or `index.html` work section
 5. **Test responsiveness** at all breakpoints
@@ -499,7 +500,7 @@ All magic strings, constants, and configuration values are centralized in `js/co
 ## Version History
 
 - **2026-01-13:** CLAUDE.md created with comprehensive documentation
-- **2026-12-25:** Added theme.js/theme.css and copy-email.js, pinned Feather Icons, updated URLs and experience; converted images to WebP with width/height attributes; added back-link.js
+- **2026-12-25:** Added theme.js/theme.css and copy-email.js, pinned Feather Icons, updated URLs and experience; converted images to WebP with width/height attributes; added back-link.js; added meta descriptions and Open Graph link previews
 - **Recent updates:** Navigation animations, page title updates, force deploy tests
 
 ---

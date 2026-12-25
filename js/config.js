@@ -42,7 +42,11 @@ const CONFIG = {
 
   // DOM IDs
   IDS: {
-    LAST_COMMIT: 'last-commit'
+    LAST_COMMIT: 'last-commit',
+    // <main> on every page; target of the "Skip to content" link
+    MAIN_CONTENT: 'main-content',
+    RESUME_MENU: 'resume-menu',
+    RESUME_SHEET: 'resume-sheet'
   },
 
   // CSS class names
@@ -58,7 +62,8 @@ const CONFIG = {
     DROPDOWN_ITEM_SUBTEXT: 'dropdown-item-subtext',
     LOGO: 'logo',
     NAV_LEFT: 'nav-left',
-    NAV_RIGHT: 'nav-right'
+    NAV_RIGHT: 'nav-right',
+    SKIP_LINK: 'skip-link'
   },
 
   // Bouncing words animation (about page)
@@ -106,7 +111,8 @@ const CONFIG = {
   TEXT: {
     LAST_UPDATED_PREFIX: 'Last updated: ',
     LAST_UPDATED_FALLBACK: 'Check GitHub for latest changes',
-    CV_OUT_OF_DATE: 'Out of date!'
+    CV_OUT_OF_DATE: 'Out of date!',
+    SKIP_TO_CONTENT: 'Skip to content'
   },
 
   // Asset paths

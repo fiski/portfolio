@@ -84,7 +84,9 @@ h1 {
     font-style: normal;
 }
 
-h2 {
+/* .section-header h1: page titles that sit where other pages have an h2 */
+h2,
+.section-header h1 {
     font-family: 'Nokora';
     font-style: normal;
     font-weight: 400;
@@ -300,10 +302,6 @@ h3 {
 /* Section Header Typography */
 .section-header p {
     margin-bottom: 0.29rem;
-}
-
-.section-header h1 {
-    margin-bottom: 1.14rem;
 }
 
 /* Title Typography */

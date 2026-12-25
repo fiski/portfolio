@@ -47,7 +47,7 @@ portfolio/
 ├── sitemap.xml             # Public pages for search engines
 │
 ├── css/
-│   ├── main.css           # Main stylesheet (aggregator with @imports)
+│   ├── main.css           # Page-specific styles (linked last)
 │   ├── styles.css         # Core styles & layout
 │   ├── typography.css     # Font styles & text hierarchy
 │   ├── button.css         # Button components
@@ -113,14 +113,17 @@ All magic strings, constants, and configuration values are centralized in `js/co
 
 ### CSS Architecture
 
-**main.css** acts as an aggregator using `@import`:
-```css
-@import url('reset.css');
-@import url('styles.css');
-@import url('typography.css');
-@import url('button.css');
-@import url('theme.css');
+Every page links the stylesheets directly, in this order, so the browser downloads them in parallel
+(an `@import` chain would fetch them one after another):
+```html
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/typography.css">
+<link rel="stylesheet" href="css/button.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/main.css">
 ```
+A new stylesheet needs a `<link>` on every page, including `404.html` and `project-template.html`.
 
 **Modular organization:**
 - `reset.css` - Normalizes browser defaults
@@ -135,6 +138,7 @@ All magic strings, constants, and configuration values are centralized in `js/co
 ### HTML Conventions
 
 - **Semantic HTML5:** Use appropriate semantic elements (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`)
+- **Page structure:** Wrap each page's content in `<main id="main-content">` (the "Skip to content" link that `nav.js` adds jumps there). Give each page exactly one `<h1>`: in a `.section-header` it is styled like an `h2`; on project pages use `<h1 class="project-title">`; pages without a visible title get `<h1 class="visually-hidden">`
 - **BEM-style naming:** Where applicable, use Block Element Modifier naming (e.g., `.card__title`, `.button--primary`)
 - **Page-specific body classes:** Each page has a unique body class for styling (e.g., `<body class="homepage">`)
 - **Accessibility:** Include ARIA labels where appropriate, ensure keyboard navigation works
@@ -504,7 +508,7 @@ All magic strings, constants, and configuration values are centralized in `js/co
 ## Version History
 
 - **2026-01-13:** CLAUDE.md created with comprehensive documentation
-- **2026-12-25:** Added theme.js/theme.css and copy-email.js, pinned Feather Icons, updated URLs and experience; converted images to WebP with width/height attributes; added back-link.js; added meta descriptions and Open Graph link previews; added 404.html, robots.txt and sitemap.xml
+- **2026-12-25:** Added theme.js/theme.css and copy-email.js, pinned Feather Icons, updated URLs and experience; converted images to WebP with width/height attributes; added back-link.js; added meta descriptions and Open Graph link previews; added 404.html, robots.txt and sitemap.xml; one <h1> and <main> per page, skip link, aria-expanded on Resume menus, stylesheets linked directly
 - **Recent updates:** Navigation animations, page title updates, force deploy tests
 
 ---

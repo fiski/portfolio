@@ -21,12 +21,12 @@ function createNavigation(currentPage) {
             <a href="${CONFIG.ROUTES.EXTENSIONS}" class="${CONFIG.CLASSES.BUTTON} ${CONFIG.CLASSES.TEXT_BUTTON} ${currentPage === CONFIG.PAGES.EXTENSIONS ? CONFIG.CLASSES.ACTIVE : ''}">Development</a>
             <a href="${CONFIG.ROUTES.ABOUT}" class="${CONFIG.CLASSES.BUTTON} ${CONFIG.CLASSES.TEXT_BUTTON} ${currentPage === CONFIG.PAGES.ABOUT ? CONFIG.CLASSES.ACTIVE : ''}">About</a>
             <div class="${CONFIG.CLASSES.DROPDOWN}">
-                <button class="${CONFIG.CLASSES.BUTTON} ${CONFIG.CLASSES.TEXT_BUTTON} ${CONFIG.CLASSES.DROPDOWN_TOGGLE} ${currentPage === CONFIG.PAGES.RESUME ? CONFIG.CLASSES.ACTIVE : ''}" type="button">
+                <button class="${CONFIG.CLASSES.BUTTON} ${CONFIG.CLASSES.TEXT_BUTTON} ${CONFIG.CLASSES.DROPDOWN_TOGGLE} ${currentPage === CONFIG.PAGES.RESUME ? CONFIG.CLASSES.ACTIVE : ''}" type="button" aria-expanded="false" aria-controls="${CONFIG.IDS.RESUME_MENU}">
                     Resume
                     <i class="feather-16" data-feather="chevron-down"></i>
 
                 </button>
-                <div class="${CONFIG.CLASSES.DROPDOWN_MENU}">
+                <div class="${CONFIG.CLASSES.DROPDOWN_MENU}" id="${CONFIG.IDS.RESUME_MENU}">
                     <a href="${CONFIG.ASSETS.CV_ENGLISH}" class="${CONFIG.CLASSES.DROPDOWN_ITEM}" target="_blank">English<span class="${CONFIG.CLASSES.DROPDOWN_ITEM_SUBTEXT}">${CONFIG.TEXT.CV_OUT_OF_DATE}</span></a>
                     <a href="${CONFIG.ASSETS.CV_SWEDISH}" class="${CONFIG.CLASSES.DROPDOWN_ITEM}" target="_blank">Swedish<span class="${CONFIG.CLASSES.DROPDOWN_ITEM_SUBTEXT}">${CONFIG.TEXT.CV_OUT_OF_DATE}</span></a>
                 </div>
@@ -77,15 +77,18 @@ function createBottomNav(currentPage) {
 
     const sheet = document.createElement('div');
     sheet.className = 'bottom-nav-resume-sheet';
+    sheet.id = CONFIG.IDS.RESUME_SHEET;
     sheet.innerHTML = `<a href="${CONFIG.ASSETS.CV_ENGLISH}" target="_blank">English CV<span class="${CONFIG.CLASSES.DROPDOWN_ITEM_SUBTEXT}">${CONFIG.TEXT.CV_OUT_OF_DATE}</span></a><a href="${CONFIG.ASSETS.CV_SWEDISH}" target="_blank">Swedish CV<span class="${CONFIG.CLASSES.DROPDOWN_ITEM_SUBTEXT}">${CONFIG.TEXT.CV_OUT_OF_DATE}</span></a>`;
 
     const btn = document.createElement('button');
     btn.className = 'bottom-nav-item' + (isResumeActive ? ' active' : '');
     btn.type = 'button';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', CONFIG.IDS.RESUME_SHEET);
     btn.innerHTML = `<span class="bottom-nav-icon-wrap"><img class="bottom-nav-custom-icon" src="${CONFIG.ASSETS.ICONS.BOOK}" alt=""></span><span>Resume</span>`;
     btn.addEventListener('click', function(e) {
         e.stopPropagation();
-        wrapper.classList.toggle('open');
+        setResumeSheetOpen(wrapper, !wrapper.classList.contains('open'));
     });
 
     wrapper.appendChild(sheet);
@@ -107,16 +110,47 @@ function initBottomNav(currentPage) {
     // Close Resume sheet on outside click
     document.addEventListener(CONFIG.EVENTS.CLICK, function() {
         var wrapper = document.querySelector('.bottom-nav-resume-wrapper');
-        if (wrapper) wrapper.classList.remove('open');
+        if (wrapper) setResumeSheetOpen(wrapper, false);
     });
 
     // Close Resume sheet on Escape
     document.addEventListener(CONFIG.EVENTS.KEYDOWN, function(e) {
         if (e.key === CONFIG.KEYS.ESCAPE) {
             var wrapper = document.querySelector('.bottom-nav-resume-wrapper');
-            if (wrapper) wrapper.classList.remove('open');
+            if (wrapper) setResumeSheetOpen(wrapper, false);
         }
     });
+}
+
+/**
+ * Opens or closes the mobile Resume sheet and tells assistive technology
+ *
+ * @param {HTMLElement} wrapper - The .bottom-nav-resume-wrapper element
+ * @param {boolean} open - Whether the sheet should be open
+ */
+function setResumeSheetOpen(wrapper, open) {
+    wrapper.classList.toggle('open', open);
+    var button = wrapper.querySelector('button');
+    if (button) button.setAttribute('aria-expanded', String(open));
+}
+
+/**
+ * Inserts a "Skip to content" link as the first focusable element, so keyboard
+ * users can jump past the navigation. Only added when the page has a main
+ * content landmark to skip to.
+ */
+function initSkipLink() {
+    var main = document.getElementById(CONFIG.IDS.MAIN_CONTENT);
+    if (!main) return;
+
+    // Lets the link move focus into <main>, not just scroll to it
+    if (!main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1');
+
+    var link = document.createElement('a');
+    link.className = CONFIG.CLASSES.SKIP_LINK;
+    link.href = '#' + CONFIG.IDS.MAIN_CONTENT;
+    link.textContent = CONFIG.TEXT.SKIP_TO_CONTENT;
+    document.body.insertBefore(link, document.body.firstChild);
 }
 
 /**
@@ -130,6 +164,7 @@ function initNavigation(currentPage) {
     // Create and insert navigation
     const nav = createNavigation(currentPage);
     body.insertBefore(nav, body.firstChild);
+    initSkipLink();
 
     // Mark body as loaded to prevent FOUC
     body.classList.add('js-loaded');
@@ -235,12 +270,12 @@ function initDropdown() {
                 // Close other dropdowns
                 dropdowns.forEach(otherDropdown => {
                     if (otherDropdown !== dropdown) {
-                        otherDropdown.classList.remove(CONFIG.CLASSES.ACTIVE);
+                        setDropdownOpen(otherDropdown, false);
                     }
                 });
 
                 // Toggle current dropdown
-                dropdown.classList.toggle(CONFIG.CLASSES.ACTIVE);
+                setDropdownOpen(dropdown, !dropdown.classList.contains(CONFIG.CLASSES.ACTIVE));
             });
         }
     });
@@ -248,9 +283,7 @@ function initDropdown() {
     // Close dropdowns when clicking outside
     document.addEventListener(CONFIG.EVENTS.CLICK, function(e) {
         if (!e.target.closest(CONFIG.SELECTORS.DROPDOWN)) {
-            dropdowns.forEach(dropdown => {
-                dropdown.classList.remove(CONFIG.CLASSES.ACTIVE);
-            });
+            dropdowns.forEach(dropdown => setDropdownOpen(dropdown, false));
         }
     });
 
@@ -258,9 +291,25 @@ function initDropdown() {
     document.addEventListener(CONFIG.EVENTS.KEYDOWN, function(e) {
         if (e.key === CONFIG.KEYS.ESCAPE) {
             dropdowns.forEach(dropdown => {
-                dropdown.classList.remove(CONFIG.CLASSES.ACTIVE);
+                // Return focus to the toggle if it was inside the open menu
+                if (dropdown.classList.contains(CONFIG.CLASSES.ACTIVE) && dropdown.contains(document.activeElement)) {
+                    dropdown.querySelector(CONFIG.SELECTORS.DROPDOWN_TOGGLE).focus();
+                }
+                setDropdownOpen(dropdown, false);
             });
         }
     });
+}
+
+/**
+ * Opens or closes a dropdown and keeps its toggle's aria-expanded in sync
+ *
+ * @param {HTMLElement} dropdown - The .dropdown element
+ * @param {boolean} open - Whether the dropdown should be open
+ */
+function setDropdownOpen(dropdown, open) {
+    dropdown.classList.toggle(CONFIG.CLASSES.ACTIVE, open);
+    const toggle = dropdown.querySelector(CONFIG.SELECTORS.DROPDOWN_TOGGLE);
+    if (toggle) toggle.setAttribute('aria-expanded', String(open));
 }
 

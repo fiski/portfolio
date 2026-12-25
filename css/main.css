@@ -1,9 +1,6 @@
-/* Import other CSS files */
-@import url('reset.css');
-@import url('styles.css');
-@import url('typography.css');
-@import url('button.css');
-@import url('theme.css');
+/* Page-specific styles. Pages link reset, styles, typography, button and
+   theme directly before this file (in that order), so the browser fetches
+   them in parallel instead of one @import at a time. */
 
 body {
     font-family: "Nokora", sans-serif;
@@ -38,10 +35,6 @@ body {
 .project-header {
     max-width: 80ch;
     margin-bottom: 3rem;
-}
-
-.project-header h1 {
-    margin-bottom: 1.5rem;
 }
 
 .hero-image {
@@ -271,18 +264,8 @@ body:not(.index-bg) .featured-project-link:hover img {
         margin-bottom: 1.5rem;
     }
 
-    .project-header h1 {
-        font-size: 1.75rem;
-        margin-bottom: 1rem;
-        line-height: 1.2;
-    }
-
     .section {
         margin-bottom: 2rem;
-    }
-
-    .section-header h1 {
-        font-size: 1.75rem;
     }
 
     .image-grid {
@@ -339,22 +322,12 @@ body:not(.index-bg) .featured-project-link:hover img {
         margin-bottom: 1rem;
     }
 
-    .project-header h1 {
-        font-size: 1.5rem;
-        margin-bottom: 0.75rem;
-        line-height: 1.2;
-    }
-
     .section {
         margin-bottom: 1.5rem;
     }
 
     .section-header {
         margin-bottom: 1rem;
-    }
-
-    .section-header h1 {
-        font-size: 1.5rem;
     }
 
     .image-grid {

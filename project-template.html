@@ -4,9 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv='cache-control' content='no-cache'>
-    <meta http-equiv='expires' content='0'>
-    <meta http-equiv='pragma' content='no-cache'>
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
     <!-- Update the title, description, URLs and image for the new page, and remove the noindex line -->
     <meta name="robots" content="noindex">
@@ -22,6 +19,11 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Coop Insights app showing sales today">
     <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/button.css">
+    <link rel="stylesheet" href="css/theme.css">
     <link rel="stylesheet" href="css/main.css">
     <script src="js/config.js"></script>
     <script src="js/theme.js"></script>
@@ -32,20 +34,10 @@
 </head>
 
 <body>
-    <div class="top_nav">
-        <div class="left">
-            <h1><a href="home.html">Maximilian Relam Wide</a></h1>
-        </div>
-
-        <div class="right">
-            <a href="work.html" class="button text-button active">Work</a>
-            <a href="about.html" class="button text-button">About</a>
-            <a href="contact.html" class="button text-button">Contact</a>
-        </div>
-    </div>
-
+    <script>document.body.classList.add('js-loaded');</script>
+    <main id="main-content">
     <div class="section">
-        <div class="container">
+        <div class="container-work">
             <div class="back-button">
                 <a href="work.html" class="arrowBtn js-back-link">
                     <i class="feather-16" data-feather="arrow-left"></i>
@@ -54,8 +46,8 @@
             </div>
 
             <div class="project-header">
-                <h1>Project Title</h1>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                <h1 class="project-title">Project Title</h1>
+                <p class="project-description">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
             </div>
 
             <div class="hero-image shadow-default">
@@ -64,20 +56,20 @@
 
             <div class="section">
                 <div class="section-header">
-                    <p class="nokora-light">Subheading</p>
-                    <h1>Section Heading</h1>
+                    <div class="body-subheader">Subheading</div>
+                    <h2>Section Heading</h2>
                 </div>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p class="body-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
             </div>
 
             <div class="divider"></div>
 
             <div class="section">
                 <div class="section-header">
-                    <p class="nokora-light">Subheading</p>
-                    <h1>Section Heading</h1>
+                    <div class="body-subheader">Subheading</div>
+                    <h2>Section Heading</h2>
                 </div>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p class="body-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
                 <div class="section-image shadow-default">
                     <img src="assets/images/abstract2.webp" width="2000" height="3000" alt="TODO: describe what the image shows">
                 </div>
@@ -87,10 +79,10 @@
 
             <div class="section">
                 <div class="section-header">
-                    <p class="nokora-light">Subheading</p>
-                    <h1>Section Heading</h1>
+                    <div class="body-subheader">Subheading</div>
+                    <h2>Section Heading</h2>
                 </div>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p class="body-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
                 <div class="image-grid">
                     <div class="image-grid-item shadow-default">
                         <img src="assets/images/abstract.webp" width="1920" height="1225" alt="TODO: describe what the image shows">
@@ -108,10 +100,10 @@
 
             <div class="section">
                 <div class="section-header">
-                    <p class="nokora-light">Subheading</p>
-                    <h1>Section Heading</h1>
+                    <div class="body-subheader">Subheading</div>
+                    <h2>Section Heading</h2>
                 </div>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p class="body-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
 
                 <div class="stacked-images">
                     <div class="stacked-image-item">
@@ -137,7 +129,7 @@
                 <div class="section-header">
                     <p class="nokora-light">Outcome</p>
                 </div>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p class="body-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
             </div>
         </div>
     </div>
@@ -160,6 +152,7 @@
             </div>
         </div>
     </div>
+    </main>
 
     <script src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js"></script>
     <script src="js/footer.js"></script>

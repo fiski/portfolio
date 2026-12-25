@@ -68,6 +68,17 @@ const CONFIG = {
     PLACEMENT_ATTEMPTS: 50
   },
 
+  // Media queries shared by scripts
+  MEDIA: {
+    REDUCED_MOTION: '(prefers-reduced-motion: reduce)'
+  },
+
+  // "Back" link on project pages: goes back in history when the visitor came
+  // from this site, otherwise follows its href (the Design page)
+  BACK_LINK: {
+    SELECTOR: '.js-back-link'
+  },
+
   // Footer "Last updated" configuration
   FOOTER: {
     // document.lastModified falls back to the current time when the server sends

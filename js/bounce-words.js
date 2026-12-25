@@ -112,11 +112,21 @@ function initBounceWords() {
         }
     }
 
+    // Visitors who ask for reduced motion see the words standing still
+    const reducedMotion = window.matchMedia(CONFIG.MEDIA.REDUCED_MOTION);
+    let isRunning = false;
+
     /**
      * Main animation loop that updates word positions and handles collisions
      * Recursively calls itself using requestAnimationFrame for smooth 60fps animation
+     * Stops when the visitor turns on reduced motion
      */
     function animate() {
+        if (reducedMotion.matches) {
+            isRunning = false;
+            return;
+        }
+
         wordStates.forEach((state) => {
             state.x += state.dx;
             state.y += state.dy;
@@ -146,15 +156,33 @@ function initBounceWords() {
         wordStates.forEach((state, index) => {
             state.width = words[index].offsetWidth;
             state.height = words[index].offsetHeight;
+            // Keep still words inside the container when it shrinks
+            if (!isRunning) {
+                bounceOffWalls(state);
+                updateWordPosition(words[index], state);
+            }
         });
+    }
+
+    /**
+     * Starts the animation loop unless it is already running or the visitor
+     * prefers reduced motion
+     */
+    function start() {
+        if (isRunning || reducedMotion.matches) return;
+        isRunning = true;
+        animate();
     }
 
     // Keep bounds and word sizes in sync with resizes and the web font loading
     window.addEventListener(CONFIG.EVENTS.RESIZE, measure);
     if (document.fonts) document.fonts.ready.then(measure);
 
-    // Start animation
-    animate();
+    // Resume if the visitor turns reduced motion off; animate() stops itself
+    // when it is turned on
+    reducedMotion.addEventListener(CONFIG.EVENTS.CHANGE, start);
+
+    start();
 }
 
 // Initialize when the page loads

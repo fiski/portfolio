@@ -59,6 +59,7 @@ portfolio/
 │   ├── bounce-words.js    # Word bouncing animation logic (about page)
 │   ├── carousel.js        # Homepage carousel
 │   ├── copy-email.js      # Homepage "Copy email" button
+│   ├── back-link.js       # Project page "Back" link
 │   └── work-preview.js    # Work list hover preview
 │
 ├── components/

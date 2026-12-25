@@ -16,7 +16,7 @@ function initCarousel() {
   if (!container || !track) return;
 
   // Check for reduced motion preference
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedMotion = window.matchMedia(CONFIG.MEDIA.REDUCED_MOTION).matches;
 
   // State
   let isDragging = false;

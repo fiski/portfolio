@@ -26,6 +26,12 @@
     display: block;
     max-width: 100%;
   }
+  /* Images carry width/height attributes so the browser can reserve their
+     space before they load; height: auto keeps them in proportion when
+     max-width scales them down */
+  img {
+    height: auto;
+  }
   /*
     6. Remove built-in form typography styles
   */

@@ -136,6 +136,7 @@ All magic strings, constants, and configuration values are centralized in `js/co
 - **Page-specific body classes:** Each page has a unique body class for styling (e.g., `<body class="homepage">`)
 - **Accessibility:** Include ARIA labels where appropriate, ensure keyboard navigation works
 - **Clean structure:** Proper indentation, meaningful class names, organized attributes
+- **Images:** Save as WebP, at most 2000px wide (about twice the widest rendered size, 976 CSS px). Give every `<img>` (and every `<source>` in a `<picture>`) `width` and `height` attributes matching the file, so the browser reserves the space before it loads; `reset.css` sets `height: auto` to keep them in proportion. Add `loading="lazy"` to images below the first screen
 
 ### CSS Conventions
 
@@ -498,7 +499,7 @@ All magic strings, constants, and configuration values are centralized in `js/co
 ## Version History
 
 - **2026-01-13:** CLAUDE.md created with comprehensive documentation
-- **2026-12-25:** Added theme.js/theme.css and copy-email.js, pinned Feather Icons, updated URLs and experience
+- **2026-12-25:** Added theme.js/theme.css and copy-email.js, pinned Feather Icons, updated URLs and experience; converted images to WebP with width/height attributes; added back-link.js
 - **Recent updates:** Navigation animations, page title updates, force deploy tests
 
 ---

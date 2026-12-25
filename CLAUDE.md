@@ -42,6 +42,9 @@ portfolio/
 ├── extensions.html         # Development/extensions page
 ├── resume.html             # Resume page
 ├── project-template.html   # Template for new project pages
+├── 404.html                # Not-found page (GitHub Pages serves it for any missing URL; uses <base href="/">)
+├── robots.txt              # Allows all crawlers, points to the sitemap
+├── sitemap.xml             # Public pages for search engines
 │
 ├── css/
 │   ├── main.css           # Main stylesheet (aggregator with @imports)
@@ -412,8 +415,9 @@ All magic strings, constants, and configuration values are centralized in `js/co
    - In `<head>`: the `<title>` ("Project - Maximilian Relam Wide"), meta description (about 150 characters), canonical and `og:url` (absolute `https://relam.se/...` URLs), and `og:image`: a 1200×630 JPEG in `assets/images/og/` (JPEG because LinkedIn doesn't reliably show WebP previews)
 3. **Add to navigation** if needed (update `nav.js` and `CONFIG.pages`)
 4. **Add to work gallery:** Update `work.html` or `index.html` work section
-5. **Test responsiveness** at all breakpoints
-6. **Commit and push** to deploy
+5. **Add to `sitemap.xml`** and remove the template's `noindex` line
+6. **Test responsiveness** at all breakpoints
+7. **Commit and push** to deploy
 
 ### Adding a New Component
 
@@ -500,7 +504,7 @@ All magic strings, constants, and configuration values are centralized in `js/co
 ## Version History
 
 - **2026-01-13:** CLAUDE.md created with comprehensive documentation
-- **2026-12-25:** Added theme.js/theme.css and copy-email.js, pinned Feather Icons, updated URLs and experience; converted images to WebP with width/height attributes; added back-link.js; added meta descriptions and Open Graph link previews
+- **2026-12-25:** Added theme.js/theme.css and copy-email.js, pinned Feather Icons, updated URLs and experience; converted images to WebP with width/height attributes; added back-link.js; added meta descriptions and Open Graph link previews; added 404.html, robots.txt and sitemap.xml
 - **Recent updates:** Navigation animations, page title updates, force deploy tests
 
 ---

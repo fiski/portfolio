@@ -106,14 +106,14 @@
 /* Outline Button Styles */
 .outline-button {
     background-color: transparent;
-    color: #000;
+    color: var(--color-text-primary);
     border: 2px solid #A7A7A7;
     border-radius: 100px;
 }
 
 .outline-button:hover {
-    border-color: #1451ED;
-    color: #1451ED;
+    border-color: var(--color-accent);
+    color: var(--color-accent);
 }
 
 .outline-button:focus {

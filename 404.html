@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- GitHub Pages serves this page for any missing URL, at any depth
+         (e.g. /old/page). Resolve every relative link from the site root. -->
+    <base href="/">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="stylesheet" href="css/main.css">
+    <script src="js/config.js"></script>
+    <script src="js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nokora:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "s1a0pqfjhl");
+    </script>
+
+    <title>Page not found - Maximilian Relam Wide</title>
+</head>
+
+<body>
+    <script>document.body.classList.add('js-loaded');</script>
+    <main class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="body-subheader">404</div>
+                <h1 class="not-found__title">This page doesn't exist</h1>
+            </div>
+            <p class="not-found__text">The link may be old, or the page may have moved. Try the homepage or the design work instead.</p>
+            <div class="not-found__actions">
+                <a href="index.html" class="button filled-button">
+                    <i data-feather="home" class="icon-left"></i>
+                    Go to the homepage
+                </a>
+                <a href="work.html" class="button outline-button">See design work</a>
+            </div>
+        </div>
+    </main>
+    <script src="https://unpkg.com/feather-icons@4.29.2/dist/feather.min.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/footer.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initNavigation(CONFIG.PAGES.NOT_FOUND);
+            feather.replace();
+        });
+    </script>
+</body>
+
+</html>

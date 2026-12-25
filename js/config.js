@@ -12,7 +12,8 @@ const CONFIG = {
     WORK: 'work',
     ABOUT: 'about',
     EXTENSIONS: 'extensions',
-    RESUME: 'resume'
+    RESUME: 'resume',
+    NOT_FOUND: 'not-found'
   },
 
   ROUTES: {
